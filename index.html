@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космические исследования</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a2a;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Звездный фон */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        /* Шапка сайта */
+        header {
+            padding: 2rem;
+            text-align: center;
+            background: rgba(10, 10, 42, 0.8);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #4e54c8, #8f94fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #8f94fb;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #fff;
+        }
+
+        /* Герой секция */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(143, 148, 251, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: #b0b3ff;
+        }
+
+        .cta-button {
+            background: linear-gradient(90deg, #4e54c8, #8f94fb);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(78, 84, 200, 0.4);
+        }
+
+        /* Планетная система */
+        .solar-system {
+            position: relative;
+            height: 300px;
+            width: 300px;
+            margin: 3rem auto;
+        }
+
+        .sun {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ffd700, #ff8c00);
+            border-radius: 50%;
+            box-shadow: 0 0 40px #ff8c00;
+            z-index: 5;
+        }
+
+        .orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            transform-origin: center;
+        }
+
+        .earth-orbit {
+            width: 200px;
+            height: 200px;
+            animation: rotate 20s linear infinite;
+        }
+
+        .earth {
+            width: 25px;
+            height: 25px;
+            background: linear-gradient(30deg, #1a237e, #4fc3f7, #66bb6a);
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .mars-orbit {
+            width: 250px;
+            height: 250px;
+            animation: rotate 30s linear infinite;
+        }
+
+        .mars {
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(30deg, #b71c1c, #ff7043);
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Секции контента */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #8f94fb;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: rgba(30, 30, 70, 0.7);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #b0b3ff;
+        }
+
+        .card p {
+            color: #d0d3ff;
+        }
+
+        /* Галерея */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Футер */
+        footer {
+            background: rgba(10, 10, 42, 0.9);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: #8f94fb;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #fff;
+        }
+
+        .copyright {
+            color: #6c6fa3;
+            margin-top: 2rem;
+        }
+
+        /* Анимации */
+        @keyframes rotate {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .solar-system {
+                transform: scale(0.8);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Звездный фон -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="logo">Космические Исследования</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О космосе</a></li>
+                <li><a href="#planets">Планеты</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Главная секция -->
+    <section class="hero" id="home">
+        <h1>Исследуйте тайны Вселенной</h1>
+        <p>Откройте для себя удивительный мир космоса, галактик и далеких планет. Погрузитесь в захватывающие открытия и красоту бесконечного пространства.</p>
+        <button class="cta-button">Начать путешествие</button>
+        
+        <!-- Солнечная система -->
+        <div class="solar-system floating">
+            <div class="sun"></div>
+            <div class="orbit earth-orbit">
+                <div class="planet earth"></div>
+            </div>
+            <div class="orbit mars-orbit">
+                <div class="planet mars"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "О космосе" -->
+    <section id="about">
+        <h2 class="section-title">О космосе</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Бесконечность Вселенной</h3>
+                <p>Наблюдаемая Вселенная простирается на 93 миллиарда световых лет в диаметре и содержит более 2 триллионов галактик.</p>
+            </div>
+            <div class="card">
+                <h3>Черные дыры</h3>
+                <p>Черные дыры - области пространства-времени с такой сильной гравитацией, что ничто, даже свет, не может их покинуть.</p>
+            </div>
+            <div class="card">
+                <h3>Темная материя</h3>
+                <p>Около 27% Вселенной состоит из темной материи, которая не испускает электромагнитного излучения и не взаимодействует с ним.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "Планеты" -->
+    <section id="planets">
+        <h2 class="section-title">Планеты Солнечной системы</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Меркурий</h3>
+                <p>Самая маленькая и ближайшая к Солнцу планета. Год на Меркурии длится всего 88 земных дней.</p>
+            </div>
+            <div class="card">
+                <h3>Венера</h3>
+                <p>Самая горячая планета с температурой поверхности около 470°C. Имеет плотную атмосферу из углекислого газа.</p>
+            </div>
+            <div class="card">
+                <h3>Земля</h3>
+                <p>Единственная известная планета, на которой есть жизнь. 71% поверхности покрыт водой.</p>
+            </div>
+            <div class="card">
+                <h3>Марс</h3>
+                <p>Красная планета с самой высокой горой в Солнечной системе - Олимпом, высотой 21 км.</p>
+            </div>
+            <div class="card">
+                <h3>Юпитер</h3>
+                <p>Крупнейшая планета, газовый гигант. Имеет 79 известных спутников, включая Ганимед - крупнейший спутник в Солнечной системе.</p>
+            </div>
+            <div class="card">
+                <h3>Сатурн</h3>
+                <p>Известен своими впечатляющими кольцами, состоящими из льда и камней. Имеет 82 подтвержденных спутника.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "Галерея" -->
+    <section id="gallery">
+        <h2 class="section-title">Космическая галерея</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Туманность">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Галактика">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1502136969935-8d8eef54d77b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Звездное небо">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Космический корабль">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Млечный путь">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Космос">
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h2>Свяжитесь с нами</h2>
+            <p>Если у вас есть вопросы о космосе или вы хотите поделиться своими идеями</p>
+            
+            <div class="social-links">
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+                <a href="#">YouTube</a>
+            </div>
+            
+            <p class="copyright">© 2023 Космические Исследования. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Создание звездного фона
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starsCount = 200;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Случайный размер звезды
+                const size = Math.random() * 3;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // Случайная позиция
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // Случайная прозрачность
+                star.style.opacity = Math.random();
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Плавная прокрутка к секциям
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Анимация при скролле
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (cardTop < windowHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Инициализация
+        window.addEventListener('load', () => {
+            createStars();
+            
+            // Начальные стили для анимации
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s, transform 0.5s';
+            });
+            
+            window.addEventListener('scroll', animateOnScroll);
+            animateOnScroll(); // Вызов при загрузке
+        });
+
+        // Обработчик кнопки
+        document.querySelector('.cta-button').addEventListener('click', () => {
+            alert('Добро пожаловать в увлекательное путешествие по космосу!');
+        });
+    </script>
+</body>
+</html>
